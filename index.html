@@ -87,6 +87,19 @@ h3 .n{color:var(--accent);margin-right:6px}
 .next button:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
 @media (max-width:520px){ .film,.card,.rels li{padding:12px} h3{font-size:19px} }
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:12px 0 20px;overflow:hidden}
+.graph-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.graph-bar button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;min-width:34px;height:30px;margin-left:4px;cursor:pointer;font:inherit;font-size:14px}
+.cy{height:clamp(420px,70vh,620px);width:100%}
+@media (max-width:600px){.cy{height:min(1000px,150vw)}}
+.legend{padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:2}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}
+.legend .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.legend .dot.gone{border:1.5px dashed var(--ink);opacity:.6}
+.legend .dot.dead{background:var(--muted);border-radius:1px;transform:rotate(45deg);width:9px;height:9px;opacity:.6}
+.legend .ln{width:22px;height:0;display:inline-block}
+.cy-info{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;background:var(--surface-2)}
+.cy-info ul{margin:6px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
@@ -151,6 +164,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 
   <h3><span class="n">2</span>角色人物關係</h3>
+  <div class="graph" data-graph="1">
+    <div class="graph-bar"><span>點人物看關係・可拖曳</span><span><button data-z="in" type="button" aria-label="放大">＋</button><button data-z="out" type="button" aria-label="縮小">－</button><button data-z="fit" type="button">重置</button></span></div>
+    <div class="cy"></div>
+    <div class="legend"></div>
+    <div class="cy-info">👆 點任一個人物，會只顯示和他有關的關係線，並在這裡列出關係說明。</div>
+  </div>
   <div class="grid">
     <div class="card"><h5>東尼·史塔克／鋼鐵人<span class="st ok">活躍</span></h5><p>天才、自戀、愛嘴砲。已公開身分。和小辣椒穩定交往。</p></div>
     <div class="card"><h5>史提夫·羅傑斯／美國隊長<span class="st new">剛解凍</span></h5><p>1940 年代的老派好人，正在適應現代社會，有很深的失落感。</p></div>
@@ -225,6 +244,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 
   <h3><span class="n">2</span>角色人物關係</h3>
+  <div class="graph" data-graph="2">
+    <div class="graph-bar"><span>點人物看關係・可拖曳</span><span><button data-z="in" type="button" aria-label="放大">＋</button><button data-z="out" type="button" aria-label="縮小">－</button><button data-z="fit" type="button">重置</button></span></div>
+    <div class="cy"></div>
+    <div class="legend"></div>
+    <div class="cy-info">👆 點任一個人物，會只顯示和他有關的關係線，並在這裡列出關係說明。</div>
+  </div>
   <div class="grid">
     <div class="card"><h5>東尼<span class="st ok">又造了裝甲</span></h5><p>炸掉了舊裝甲，但心魔未除。他資助復仇者，並一直想做「全球防衛系統」。</p></div>
     <div class="card"><h5>史提夫<span class="st ok">尋找巴奇</span></h5><p>對政府與大型組織失去信任——這點以後很重要。</p></div>
@@ -330,6 +355,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 
   <h3><span class="n">2</span>角色人物關係：開戰前大家在哪？</h3>
+  <div class="graph" data-graph="3">
+    <div class="graph-bar"><span>點人物看關係・可拖曳</span><span><button data-z="in" type="button" aria-label="放大">＋</button><button data-z="out" type="button" aria-label="縮小">－</button><button data-z="fit" type="button">重置</button></span></div>
+    <div class="cy"></div>
+    <div class="legend"></div>
+    <div class="cy-info">👆 點任一個人物，會只顯示和他有關的關係線，並在這裡列出關係說明。</div>
+  </div>
   <div class="grid">
     <div class="card"><h5>東尼<span class="st ok">紐約</span></h5><p>和小辣椒訂婚。和史提夫絕交兩年，仍領導「合法」的殘存復仇者。</p></div>
     <div class="card"><h5>史提夫<span class="st gone">逃亡中</span></h5><p>放下盾牌，留鬍子，帶著山姆、娜塔莎在地下行俠仗義。</p></div>
@@ -409,6 +440,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 
   <h3><span class="n">3</span>角色人物關係</h3>
+  <div class="graph" data-graph="4">
+    <div class="graph-bar"><span>點人物看關係・可拖曳</span><span><button data-z="in" type="button" aria-label="放大">＋</button><button data-z="out" type="button" aria-label="縮小">－</button><button data-z="fit" type="button">重置</button></span></div>
+    <div class="cy"></div>
+    <div class="legend"></div>
+    <div class="cy-info">👆 點任一個人物，會只顯示和他有關的關係線，並在這裡列出關係說明。</div>
+  </div>
   <ul class="rels">
     <li><span class="pair">東尼<span class="arrow">↔</span>史提夫</span>：仍未和好。東尼在泰坦星眼睜睜看著彼得在懷裡化灰，<b>他會怪誰？</b></li>
     <li><span class="pair">東尼<span class="arrow">↔</span>涅布拉</span>：兩個原本陌生的人，被困在同一艘飛船上漂流。</li>
@@ -563,6 +600,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 
   <h3><span class="n">2</span>角色人物關係：現在誰在哪？</h3>
+  <div class="graph" data-graph="5">
+    <div class="graph-bar"><span>點人物看關係・可拖曳</span><span><button data-z="in" type="button" aria-label="放大">＋</button><button data-z="out" type="button" aria-label="縮小">－</button><button data-z="fit" type="button">重置</button></span></div>
+    <div class="cy"></div>
+    <div class="legend"></div>
+    <div class="cy-info">👆 點任一個人物，會只顯示和他有關的關係線，並在這裡列出關係說明。</div>
+  </div>
   <div class="grid">
     <div class="card"><h5>東尼·史塔克<span class="st dead">已死亡</span></h5><p>《終局之戰》犧牲。留下女兒摩根。</p></div>
     <div class="card"><h5>毀滅博士（維克多·馮·杜姆）<span class="st new">大反派</span></h5><p>科學與魔法兼修的天才獨裁者，漫畫中是驚奇4超人李德的宿敵。由小勞勃·道尼飾演，<b>和東尼無關</b>（至少目前官方沒有說有關）。</p></div>
@@ -619,6 +662,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<script src="graph.js"></script>
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
@@ -629,6 +674,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
     chs.forEach(function(c){c.classList.toggle('active', c.dataset.ch===n)});
     var t=document.querySelector('.tab[data-ch="'+n+'"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'center'});
     try{history.replaceState(null,'','#ch'+n)}catch(e){}
+    if(window.renderGraph) window.renderGraph(n);
     if(scroll) window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true)})});
@@ -637,10 +683,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 
   var root=document.documentElement;
   try{var saved=localStorage.getItem('theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  if(window.refreshGraphTheme) window.refreshGraphTheme();
   document.getElementById('themeBtn').addEventListener('click',function(){
     var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
     var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
     try{localStorage.setItem('theme',next)}catch(e){}
+    if(window.refreshGraphTheme) window.refreshGraphTheme();
   });
 })();
 </script>
