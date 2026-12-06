@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>復聯補課指南</title>
+<meta name="description" content="只看《復仇者聯盟》1～5 的人專用：每一部復聯電影開演前，你錯過的劇情、角色關係與宇宙設定。">
+<style>
+:root{
+  --bg:#f6f4f0; --surface:#ffffff; --surface-2:#efece6; --ink:#1c1b1a; --muted:#5f5b55;
+  --line:#dcd6cc; --accent:#b3261e; --accent-ink:#ffffff; --gold:#9a6b00;
+  --ok:#1f7a3f; --gone:#8a6d00; --dead:#a12a2a; --warn-bg:#fff4d6;
+  --space:#2563eb; --mind:#ca8a04; --reality:#dc2626; --power:#7c3aed; --time:#16a34a; --soul:#ea580c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121212; --surface:#1c1c1d; --surface-2:#262627; --ink:#ece9e4; --muted:#a8a39b;
+    --line:#38363a; --accent:#ef5350; --accent-ink:#1a0000; --gold:#e0b44a;
+    --ok:#5cc983; --gone:#e0b44a; --dead:#ff7b7b; --warn-bg:#2d2610;
+    --space:#60a5fa; --mind:#facc15; --reality:#f87171; --power:#a78bfa; --time:#4ade80; --soul:#fb923c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121212; --surface:#1c1c1d; --surface-2:#262627; --ink:#ece9e4; --muted:#a8a39b;
+  --line:#38363a; --accent:#ef5350; --accent-ink:#1a0000; --gold:#e0b44a;
+  --ok:#5cc983; --gone:#e0b44a; --dead:#ff7b7b; --warn-bg:#2d2610;
+  --space:#60a5fa; --mind:#facc15; --reality:#f87171; --power:#a78bfa; --time:#4ade80; --soul:#fb923c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.hero{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:8px 0 12px}
+.lede{color:var(--muted);max-width:640px;margin:0}
+.theme-btn{float:right;margin-top:4px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;text-align:left;line-height:1.3}
+.tab small{display:block;color:var(--muted);font-size:12px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+section.chapter{display:none;padding:28px 0 56px}
+section.chapter.active{display:block}
+.ch-head h2{font-size:clamp(24px,5vw,34px);line-height:1.25;margin:4px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--surface)}
+.tldr{background:var(--surface);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin:20px 0}
+.tldr b{color:var(--accent)}
+.recap{background:var(--surface-2);border-radius:10px;padding:14px 16px;margin:16px 0}
+.recap h4{margin:0 0 6px;font-size:15px}
+.recap ul{margin:0;padding-left:20px}
+h3{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3 .n{color:var(--accent);margin-right:6px}
+.film{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.film-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.film h4{margin:0;font-size:17px}
+.year{color:var(--muted);font-size:13px}
+.tag{font-size:12px;border-radius:6px;padding:1px 8px;font-weight:700}
+.must{background:var(--accent);color:var(--accent-ink)}
+.nice{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.film p{margin:8px 0 0}
+.film ul{margin:8px 0 0;padding-left:20px}
+.key{color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h5{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card p{margin:6px 0 0;font-size:14.5px;color:var(--ink)}
+.st{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;border:1px solid currentColor}
+.st.ok{color:var(--ok)} .st.gone{color:var(--gone)} .st.dead{color:var(--dead)} .st.new{color:var(--accent)}
+.rels{list-style:none;padding:0;margin:0}
+.rels li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.rels .pair{font-weight:700}
+.rels .arrow{color:var(--accent);margin:0 4px}
+.stones{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.stone{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-top:5px solid var(--c)}
+.stone b{color:var(--c)}
+.stone div{font-size:14px;color:var(--muted);margin-top:4px}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.concept b{color:var(--accent)}
+.warn{background:var(--warn-bg);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:40px}
+.next button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px;cursor:pointer;font:inherit}
+.next button:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+@media (max-width:520px){ .film,.card,.rels li{padding:12px} h3{font-size:19px} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <button class="theme-btn" id="themeBtn" type="button">深／淺色</button>
+    <div class="kicker">MCU 補課指南</div>
+    <h1>只看《復仇者聯盟》的人，<br>進戲院前要知道的事</h1>
+    <p class="lede">假設你只看過復聯 1～5。每一章都在某一部《復仇者聯盟》開演前，幫你補齊中間錯過的電影劇情、角色關係與宇宙設定。<b>防雷設計：每一章只講到那部電影之前</b>，不會劇透你要看的那一部。</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="章節">
+  <div class="wrap tabrow" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-ch="1">第1章<small>看《復仇者聯盟》前</small></button>
+    <button class="tab" role="tab" data-ch="2">第2章<small>看《奧創紀元》前</small></button>
+    <button class="tab" role="tab" data-ch="3">第3章<small>看《無限之戰》前</small></button>
+    <button class="tab" role="tab" data-ch="4">第4章<small>看《終局之戰》前</small></button>
+    <button class="tab" role="tab" data-ch="5">第5章<small>看《毀滅之日》前</small></button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 第1章 ================= -->
+<section class="chapter" id="ch1" data-ch="1">
+  <div class="ch-head">
+    <div class="kicker">第 1 章 · 開演前補課</div>
+    <h2>看《復仇者聯盟》（2012）之前</h2>
+    <div class="meta"><span class="pill">補 5 部電影</span><span class="pill">時間：2008–2011 上映</span><span class="pill">零雷</span></div>
+  </div>
+
+  <div class="tldr"><b>一句話：</b>神盾局局長尼克·福瑞這幾年在偷偷收集「超級英雄」：一個天才富豪造了鋼鐵裝甲、一個科學家會變成綠巨人、一個北歐神明從天上掉下來、一個二戰士兵被冰凍了 70 年剛醒來。他們彼此還不熟，而索爾的弟弟洛基正要拿著一個叫「宇宙魔方」的能量方塊來地球搗亂。</div>
+
+  <h3><span class="n">1</span>劇情變化：你錯過的電影</h3>
+
+  <div class="film"><div class="film-top"><h4>鋼鐵人 Iron Man</h4><span class="year">2008</span><span class="tag must">必知</span></div>
+    <p>軍火商<b>東尼·史塔克</b>在阿富汗被綁架，胸口被彈片所傷，靠一顆「方舟反應爐」維生，並在山洞裡造出第一套裝甲逃脫。回國後他停止生產武器，打敗了想奪權的合夥人歐拜·史坦。片尾他公開宣布：<span class="key">「我就是鋼鐵人。」</span></p>
+    <ul><li>女友兼得力助手：<b>小辣椒（佩珀·波茲）</b></li><li>好友：空軍上校<b>羅德</b></li><li>片尾彩蛋：尼克·福瑞登場，提到「復仇者計畫」。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>無敵浩克 The Incredible Hulk</h4><span class="year">2008</span><span class="tag nice">加分</span></div>
+    <p>科學家<b>布魯斯·班納</b>在伽瑪射線實驗中出事，一生氣就變成失控的綠巨人<b>浩克</b>。他被美軍羅斯將軍一路追捕，女友是將軍的女兒貝蒂。他目前躲在世界各地，試著控制自己。</p>
+    <ul><li>注意：這部的班納是愛德華·諾頓演的，復聯起換成馬克·魯法洛，是同一個角色。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>鋼鐵人 2 Iron Man 2</h4><span class="year">2010</span><span class="tag nice">加分</span></div>
+    <p>反應爐的鈀金屬讓東尼慢慢中毒，他從父親<b>霍華·史塔克</b>留下的研究中發明新元素救了自己。羅德穿上裝甲成為<b>戰爭機器</b>。神盾局特務<b>娜塔莎·羅曼諾夫（黑寡婦）</b>臥底在東尼身邊。小辣椒接任史塔克企業執行長。</p>
+    <ul><li>福瑞評估東尼「不適合團隊合作」——這是復聯裡兩人互動的伏筆。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>雷神索爾 Thor</h4><span class="year">2011</span><span class="tag must">必知</span></div>
+    <p>阿斯嘉的王子<b>索爾</b>太自大，被父王<b>奧丁</b>剝奪力量、貶到地球，雷神之鎚也被封印。他在地球遇到天文學家<b>珍·佛斯特</b>和她的老師<b>艾瑞克·塞爾維格</b>，學會謙卑後重拿雷神之鎚。</p>
+    <p>弟弟<b>洛基</b>發現自己其實是<b>冰霜巨人的孩子</b>、被奧丁收養，大受打擊，想證明自己而搞出陰謀，最後從彩虹橋墜入太空，<span class="key">所有人都以為他死了</span>。彩虹橋也被打斷，索爾暫時回不了地球。</p>
+    <ul><li>鷹眼<b>克林特·巴頓</b>短暫露臉（神盾局狙擊手）。</li><li>片尾彩蛋：洛基還活著，已經控制了塞爾維格，盯上神盾局手上的宇宙魔方。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>美國隊長 Captain America: The First Avenger</h4><span class="year">2011</span><span class="tag must">必知</span></div>
+    <p>二戰期間，瘦弱但正直的<b>史提夫·羅傑斯</b>接受超級士兵血清，成為<b>美國隊長</b>。他與英國特務<b>佩姬·卡特</b>相戀，摯友是<b>巴奇·巴恩斯</b>。納粹科學部門<b>九頭蛇</b>的首領紅骷髏利用<b>宇宙魔方</b>製造武器。</p>
+    <p>巴奇從火車上墜落「身亡」；史提夫為了阻止載滿炸彈的飛機，讓飛機墜入北極冰海。<span class="key">他被冰凍了將近 70 年，醒來已是現代紐約</span>，佩姬已老，認識的人全都不在了。</p>
+    <ul><li>東尼的父親霍華·史塔克參與過血清計畫，並從海裡撈回了宇宙魔方。</li></ul>
+  </div>
+
+  <h3><span class="n">2</span>角色人物關係</h3>
+  <div class="grid">
+    <div class="card"><h5>東尼·史塔克／鋼鐵人<span class="st ok">活躍</span></h5><p>天才、自戀、愛嘴砲。已公開身分。和小辣椒穩定交往。</p></div>
+    <div class="card"><h5>史提夫·羅傑斯／美國隊長<span class="st new">剛解凍</span></h5><p>1940 年代的老派好人，正在適應現代社會，有很深的失落感。</p></div>
+    <div class="card"><h5>索爾<span class="st ok">回不了地球？</span></h5><p>彩虹橋斷了，他怎麼回來地球？復聯會交代。他還惦記著珍。</p></div>
+    <div class="card"><h5>洛基<span class="st new">反派</span></h5><p>「被收養」的心結讓他憎恨索爾與奧丁，想要一個自己能當王的世界。</p></div>
+    <div class="card"><h5>布魯斯·班納／浩克<span class="st gone">躲藏中</span></h5><p>害怕自己的另一面，刻意遠離人群。</p></div>
+    <div class="card"><h5>娜塔莎／黑寡婦<span class="st ok">神盾局</span></h5><p>俄羅斯出身的頂尖間諜，現為神盾局效力。</p></div>
+    <div class="card"><h5>克林特·巴頓／鷹眼<span class="st ok">神盾局</span></h5><p>神射手特務，和娜塔莎是過命交情（兩人常提到「布達佩斯」）。</p></div>
+    <div class="card"><h5>尼克·福瑞<span class="st ok">神盾局局長</span></h5><p>一切的幕後組織者，助手是忠心的特務<b>菲爾·寇森</b>。</p></div>
+  </div>
+
+  <h4 style="margin:22px 0 4px">關係線</h4>
+  <ul class="rels">
+    <li><span class="pair">索爾<span class="arrow">↔</span>洛基</span>：養兄弟。索爾仍把洛基當弟弟，洛基只覺得自己一輩子活在哥哥的陰影下。</li>
+    <li><span class="pair">東尼<span class="arrow">↔</span>史提夫</span>：東尼從小聽父親霍華稱讚美國隊長，心裡有點不服氣；兩人個性一個叛逆一個守規矩。</li>
+    <li><span class="pair">娜塔莎<span class="arrow">↔</span>克林特</span>：克林特當年奉命去殺娜塔莎，卻選擇招攬她進神盾局。</li>
+    <li><span class="pair">福瑞<span class="arrow">→</span>所有人</span>：福瑞想組成「復仇者」，但神盾局上層不完全信任這群人。</li>
+  </ul>
+
+  <h3><span class="n">3</span>宇宙關係</h3>
+  <div class="concept"><b>九界：</b>宇宙由九個國度構成，地球（米德加爾特）是其中之一；索爾的家鄉<b>阿斯嘉</b>在另一界，靠<b>彩虹橋</b>往來。阿斯嘉人不是魔法神，而是科技極先進的長壽外星種族。</div>
+  <div class="concept"><b>宇宙魔方（Tesseract）：</b>一個發著藍光的無限能量方塊，二戰時被九頭蛇利用，之後落入神盾局手中研究。你目前只需要知道：<span class="key">它很強、能開啟通往宇宙的通道，而洛基想要它</span>。</div>
+  <div class="concept"><b>神盾局 S.H.I.E.L.D.：</b>處理超自然、超人類事件的國際情報機構，總部之一是會飛的空中母艦。</div>
+  <div class="stones">
+    <div class="stone" style="--c:var(--space)"><b>空間（宇宙魔方）</b><div>在神盾局手上研究中</div></div>
+    <div class="stone" style="--c:var(--muted)"><b>其他寶石</b><div>尚未登場——這時連「無限寶石」這個詞都還沒出現</div></div>
+  </div>
+
+  <div class="next"><span></span><button data-go="2">下一章：看《奧創紀元》前 →</button></div>
+</section>
+
+<!-- ================= 第2章 ================= -->
+<section class="chapter" id="ch2" data-ch="2">
+  <div class="ch-head">
+    <div class="kicker">第 2 章 · 開演前補課</div>
+    <h2>看《復仇者聯盟 2：奧創紀元》（2015）之前</h2>
+    <div class="meta"><span class="pill">補 4 部電影</span><span class="pill">時間：2013–2014 上映</span><span class="pill">會雷到《復仇者聯盟》1</span></div>
+  </div>
+
+  <div class="recap"><h4>你在復聯 1 看到的結尾</h4><ul>
+    <li>洛基帶外星齊塔瑞大軍入侵紐約，被復仇者擊敗，由索爾押回阿斯嘉受審；宇宙魔方也被帶回阿斯嘉。</li>
+    <li>東尼扛著核彈穿過蟲洞，看到外太空大軍，差點死掉——<b>這件事讓他留下嚴重心理創傷</b>。</li>
+    <li>寇森被洛基殺死。片尾彩蛋露出幕後主使：紫色巨人<b>薩諾斯</b>。</li></ul></div>
+
+  <div class="tldr"><b>一句話：</b>紐約之戰後世界變了。東尼有 PTSD、拼命造裝甲；神盾局被揭發其實早被九頭蛇滲透而垮台；洛基的權杖落到九頭蛇手上；美國隊長發現死去的好友巴奇還活著、被洗腦成殺手；宇宙另一頭，「無限寶石」這個概念正式出現。</div>
+
+  <h3><span class="n">1</span>劇情變化：你錯過的電影</h3>
+
+  <div class="film"><div class="film-top"><h4>鋼鐵人 3 Iron Man 3</h4><span class="year">2013</span><span class="tag must">必知</span></div>
+    <p>東尼紐約之戰後焦慮失眠，瘋狂打造了幾十套裝甲來尋求安全感。他對抗以「滿大人」為幌子的科學家奇利安（滿大人其實是演員假扮的）。最後東尼為了小辣椒<b>炸掉所有裝甲</b>，並動手術取出胸口彈片。</p>
+    <ul><li><span class="key">重點：</span>東尼極度害怕「下一次外星入侵」，想要一套能保護全世界、讓英雄可以退休的系統——這直接導致《奧創紀元》的開端。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>雷神索爾 2：黑暗世界 Thor: The Dark World</h4><span class="year">2013</span><span class="tag must">必知</span></div>
+    <p>黑暗精靈想用一種紅色液態能量<b>「以太粒子」</b>讓宇宙陷入黑暗。索爾的母親<b>芙麗嘉</b>被殺。索爾找被關的洛基合作，洛基在戰鬥中「戰死」。</p>
+    <ul><li><span class="key">結尾反轉：</span>洛基根本沒死，他偽裝成奧丁坐上阿斯嘉王位（真奧丁下落不明）。</li>
+    <li>索爾放棄王位，選擇回地球陪珍。</li>
+    <li>片尾：以太粒子被交給宇宙收藏家「收藏家」保管，並第一次說出<b>「無限寶石」</b>。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>美國隊長 2：酷寒戰士 Captain America: The Winter Soldier</h4><span class="year">2014</span><span class="tag must">最重要</span></div>
+    <p>美國隊長發現<b>神盾局內部早被九頭蛇滲透</b>——九頭蛇從二戰後就藏在神盾局裡。他和黑寡婦、新夥伴<b>山姆·威爾森（獵鷹）</b>一起阻止九頭蛇的監控殺人計畫。<b>神盾局因此瓦解</b>，娜塔莎把所有機密公開上網。</p>
+    <p>九頭蛇的王牌殺手「酷寒戰士」，竟然是<span class="key">當年墜崖的巴奇</span>：他被九頭蛇救起、裝上金屬手臂、反覆洗腦冷凍。巴奇在最後救了史提夫後消失，史提夫決心找回他。</p>
+    <ul><li>福瑞假死，轉入地下。</li><li>片尾：九頭蛇的史特拉克男爵拿著<b>洛基的權杖</b>做人體實驗，造出一對雙胞胎超能力者：<b>汪達</b>與<b>皮特羅·馬克西莫夫</b>。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>星際異攻隊 Guardians of the Galaxy</h4><span class="year">2014</span><span class="tag must">必知（宇宙線）</span></div>
+    <p>地球出身的宇宙小賊<b>星爵（彼得·奎爾）</b>偷到一顆「球體」，裡面是<b>力量寶石</b>。他意外和<b>卡魔拉</b>、德克斯、<b>火箭浣熊</b>、<b>格魯特</b>組成「星際異攻隊」。</p>
+    <ul><li><span class="key">薩諾斯正式登場：</span>他是卡魔拉與<b>涅布拉</b>的養父，兩姊妹都恨他。</li>
+    <li>收藏家解釋了六顆無限寶石的由來。</li>
+    <li>結尾力量寶石交給<b>諾瓦軍團</b>保管於山達爾星。</li></ul>
+  </div>
+
+  <h3><span class="n">2</span>角色人物關係</h3>
+  <div class="grid">
+    <div class="card"><h5>東尼<span class="st ok">又造了裝甲</span></h5><p>炸掉了舊裝甲，但心魔未除。他資助復仇者，並一直想做「全球防衛系統」。</p></div>
+    <div class="card"><h5>史提夫<span class="st ok">尋找巴奇</span></h5><p>對政府與大型組織失去信任——這點以後很重要。</p></div>
+    <div class="card"><h5>索爾<span class="st ok">地球／宇宙兩頭跑</span></h5><p>不知道王位上的「奧丁」其實是洛基。</p></div>
+    <div class="card"><h5>娜塔莎<span class="st ok">無組織</span></h5><p>過去被公開，正在思考自己是誰。</p></div>
+    <div class="card"><h5>山姆·威爾森／獵鷹<span class="st new">新面孔</span></h5><p>退伍空降兵，有機械翅膀，成為史提夫的好友。</p></div>
+    <div class="card"><h5>巴奇／酷寒戰士<span class="st gone">下落不明</span></h5><p>記憶開始恢復，但仍在逃。</p></div>
+    <div class="card"><h5>汪達與皮特羅<span class="st new">新面孔</span></h5><p>來自東歐小國索科維亞。小時候家被炸，砲彈上印著「史塔克工業」，所以痛恨東尼。</p></div>
+    <div class="card"><h5>洛基<span class="st gone">冒充奧丁</span></h5><p>在阿斯嘉偷偷當國王，不在本片中。</p></div>
+  </div>
+
+  <h4 style="margin:22px 0 4px">關係線</h4>
+  <ul class="rels">
+    <li><span class="pair">史提夫<span class="arrow">↔</span>巴奇</span>：童年摯友。史提夫願意為他對抗全世界——下一章的大伏筆。</li>
+    <li><span class="pair">史提夫<span class="arrow">↔</span>山姆</span>：新搭檔，山姆會一路陪他找巴奇。</li>
+    <li><span class="pair">史提夫<span class="arrow">↔</span>娜塔莎</span>：一起推翻神盾局後成為互信的戰友。</li>
+    <li><span class="pair">汪達<span class="arrow">→</span>東尼</span>：恨意來源是史塔克軍火。</li>
+    <li><span class="pair">薩諾斯<span class="arrow">↔</span>卡魔拉／涅布拉</span>：殺了她們的族人、收為養女並訓練成殺手。</li>
+  </ul>
+
+  <h3><span class="n">3</span>宇宙關係：無限寶石追蹤</h3>
+  <div class="concept"><b>無限寶石：</b>宇宙誕生時留下的六顆奇點結晶，各掌一種力量。集滿六顆，就能用一彈指改寫宇宙。<span class="key">薩諾斯就是幕後想集滿它們的人</span>。這時劇中角色還不知道權杖、宇宙魔方其實也是寶石。</div>
+  <div class="stones">
+    <div class="stone" style="--c:var(--space)"><b>空間（宇宙魔方）</b><div>阿斯嘉寶庫</div></div>
+    <div class="stone" style="--c:var(--mind)"><b>心靈（洛基權杖）</b><div>落入九頭蛇手中（復仇者正在找）</div></div>
+    <div class="stone" style="--c:var(--reality)"><b>現實（以太粒子）</b><div>交給收藏家保管</div></div>
+    <div class="stone" style="--c:var(--power)"><b>力量（球體）</b><div>諾瓦軍團·山達爾星</div></div>
+    <div class="stone" style="--c:var(--time)"><b>時間</b><div>尚未登場</div></div>
+    <div class="stone" style="--c:var(--soul)"><b>靈魂</b><div>尚未登場</div></div>
+  </div>
+  <div class="concept"><b>神盾局 vs 九頭蛇：</b>神盾局已經不存在，復仇者現在是由東尼出資、自己運作的獨立團隊，沒有政府監督——這也是下一章衝突的根源。</div>
+
+  <div class="next"><button data-go="1">← 上一章</button><button data-go="3">下一章：看《無限之戰》前 →</button></div>
+</section>
+
+<!-- ================= 第3章 ================= -->
+<section class="chapter" id="ch3" data-ch="3">
+  <div class="ch-head">
+    <div class="kicker">第 3 章 · 開演前補課</div>
+    <h2>看《復仇者聯盟 3：無限之戰》（2018）之前</h2>
+    <div class="meta"><span class="pill">補 7 部電影</span><span class="pill">時間：2015–2018 上映</span><span class="pill">會雷到《奧創紀元》</span></div>
+  </div>
+
+  <div class="recap"><h4>你在《奧創紀元》看到的結尾</h4><ul>
+    <li>東尼和班納造出的 AI「奧創」失控，把索科維亞整座城市升空；皮特羅為救鷹眼而死，汪達加入復仇者。</li>
+    <li>權杖裡的寶石成為<b>幻視</b>的核心——現在大家知道那是<b>心靈寶石</b>。</li>
+    <li>浩克開著飛機消失；索爾離開去調查無限寶石；東尼與鷹眼退休。</li>
+    <li>彩蛋：薩諾斯戴上手套說：「算了，我自己來。」</li></ul></div>
+
+  <div class="tldr"><b>一句話：</b><b>復仇者已經分裂了</b>。因為聯合國要管英雄，東尼和美國隊長打了一場內戰，美國隊長那派成了通緝犯。新英雄大量出現：蟻人、奇異博士、蜘蛛人、黑豹。宇宙那邊，阿斯嘉被毀，索爾帶著難民和浩克、洛基在太空流浪——而薩諾斯的船已經追上來了。</div>
+
+  <h3><span class="n">1</span>劇情變化：你錯過的電影</h3>
+
+  <div class="film"><div class="film-top"><h4>蟻人 Ant-Man</h4><span class="year">2015</span><span class="tag nice">加分</span></div>
+    <p>前科犯<b>史考特·朗</b>被科學家<b>漢克·皮姆</b>選中，穿上能縮小的蟻人裝。漢克的女兒<b>荷普</b>後來成為黃蜂女。漢克的太太珍妮多年前縮進<b>「量子領域」</b>後失蹤。</p>
+    <ul><li><span class="key">量子領域</span>是一個極微小、時空規則不同的次元——請記住它，第 4 章非常重要。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>美國隊長 3：英雄內戰 Captain America: Civil War</h4><span class="year">2016</span><span class="tag must">最重要</span></div>
+    <p>復仇者每次出任務都造成平民傷亡（紐約、索科維亞……），聯合國推出<b>《索科維亞協議》</b>，要求英雄接受政府管理。<b>東尼贊成</b>（他對索科維亞的死者有罪惡感），<b>史提夫反對</b>（他不信任政府，見第 2 章九頭蛇事件）。</p>
+    <p>反派齊莫陷害巴奇、引爆對立，英雄分成兩派大打出手：</p>
+    <ul>
+      <li><b>東尼派：</b>鋼鐵人、戰爭機器、黑寡婦、幻視、黑豹、蜘蛛人</li>
+      <li><b>美隊派：</b>美國隊長、巴奇、獵鷹、汪達、鷹眼、蟻人</li>
+    </ul>
+    <p><span class="key">最痛的真相：</span>齊莫揭露東尼的父母當年是被洗腦的巴奇殺的。東尼暴怒，和史提夫、巴奇打到兩敗俱傷。史提夫丟下盾牌離開。</p>
+    <ul><li>結局：美隊派變成<b>國際通緝犯</b>，史提夫帶著山姆、汪達逃亡；黑寡婦也因放走史提夫而被通緝。</li>
+    <li>鷹眼和蟻人跟政府達成協議，回家<b>軟禁</b>——所以他們不會出現在《無限之戰》。</li>
+    <li>戰爭機器羅德在戰鬥中墜落，下半身癱瘓，靠東尼做的外骨骼走路。</li>
+    <li>巴奇在瓦干達重新冷凍，等待治療洗腦。</li>
+    <li>史提夫寄給東尼一封道歉信和一支手機：「需要我，就打給我。」</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>奇異博士 Doctor Strange</h4><span class="year">2016</span><span class="tag must">必知</span></div>
+    <p>天才外科醫生<b>史蒂芬·史傳奇</b>車禍毀了雙手，到尼泊爾求醫，卻學會了魔法。他成為守護地球的<b>魔法師</b>，駐守紐約聖所，夥伴是<b>王（Wong）</b>。</p>
+    <ul><li><span class="key">他胸前的「阿戈摩托之眼」裡藏著時間寶石</span>，能操縱時間。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>星際異攻隊 2 Guardians of the Galaxy Vol. 2</h4><span class="year">2017</span><span class="tag nice">加分</span></div>
+    <p>星爵的親生父親是想吞噬宇宙的天神族「伊果」，被星爵打敗；養父勇度犧牲。卡魔拉和涅布拉和解，<b>涅布拉發誓要殺薩諾斯</b>。新成員：有共感能力的<b>螳螂女</b>。格魯特重生成小樹，現在是青春期。</p>
+    <ul><li>星爵和卡魔拉的感情確立。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>蜘蛛人：返校日 Spider-Man: Homecoming</h4><span class="year">2017</span><span class="tag must">必知</span></div>
+    <p>15 歲高中生<b>彼得·帕克</b>在《英雄內戰》被東尼招募後，一心想證明自己。東尼像嚴格的父親一樣指導他。最後東尼邀他加入復仇者，彼得選擇<b>先當好「友善的鄰居」</b>。</p>
+    <ul><li>東尼與小辣椒在片尾<b>訂婚</b>。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>雷神索爾 3：諸神黃昏 Thor: Ragnarok</h4><span class="year">2017</span><span class="tag must">最重要</span></div>
+    <p>索爾揭穿洛基冒充奧丁。真奧丁臨終前說出秘密：索爾還有一個姊姊——死亡女神<b>海拉</b>。海拉打碎雷神之鎚、奪下阿斯嘉。</p>
+    <p>索爾流落垃圾星球「沙卡」，發現失蹤兩年的<b>浩克</b>在這裡當角鬥士（班納被困在浩克體內兩年）。索爾、浩克、洛基與前女武神<b>瓦基麗</b>組隊回去。最後索爾選擇讓預言中的「諸神黃昏」毀掉阿斯嘉，連同海拉一起。</p>
+    <ul>
+      <li><span class="key">索爾：</span>失去右眼、失去雷神之鎚，但發現雷電力量本來就在自己身上；正式成為<b>國王</b>。</li>
+      <li><span class="key">洛基：</span>第一次真心幫哥哥，兄弟和好。但他離開前<b>偷拿了宇宙魔方</b>。</li>
+      <li>倖存的阿斯嘉人搭難民船要前往地球。</li>
+      <li>片尾：一艘巨大戰艦攔在難民船前方——<b>那是薩諾斯的船</b>。</li>
+    </ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>黑豹 Black Panther</h4><span class="year">2018</span><span class="tag must">必知</span></div>
+    <p>非洲國家<b>瓦干達</b>表面落後，其實靠振金成為地球科技最先進的國家。<b>特查拉</b>（父親在《英雄內戰》中遇害）繼位成為國王與黑豹，擊敗表親齊爾蒙格。最後決定<b>向世界公開瓦干達</b>並分享科技。</p>
+    <ul><li>妹妹<b>舒莉</b>是天才科學家；將軍<b>奧蔻耶</b>；山地部落領袖<b>姆巴庫</b>。</li><li>片尾：舒莉治好了巴奇的洗腦，他在瓦干達被稱為「白狼」。</li></ul>
+  </div>
+
+  <h3><span class="n">2</span>角色人物關係：開戰前大家在哪？</h3>
+  <div class="grid">
+    <div class="card"><h5>東尼<span class="st ok">紐約</span></h5><p>和小辣椒訂婚。和史提夫絕交兩年，仍領導「合法」的殘存復仇者。</p></div>
+    <div class="card"><h5>史提夫<span class="st gone">逃亡中</span></h5><p>放下盾牌，留鬍子，帶著山姆、娜塔莎在地下行俠仗義。</p></div>
+    <div class="card"><h5>索爾、洛基、浩克<span class="st ok">太空難民船</span></h5><p>帶著阿斯嘉難民飛往地球，剛被薩諾斯的船攔截。</p></div>
+    <div class="card"><h5>汪達＋幻視<span class="st ok">秘密交往</span></h5><p>一個是逃犯、一個是體制內，兩人偷偷在歐洲約會。幻視額頭上就是<b>心靈寶石</b>。</p></div>
+    <div class="card"><h5>奇異博士＋王<span class="st ok">紐約聖所</span></h5><p>守著時間寶石。</p></div>
+    <div class="card"><h5>彼得·帕克<span class="st ok">高中生</span></h5><p>東尼的徒弟，裝備由東尼提供。</p></div>
+    <div class="card"><h5>特查拉、舒莉、巴奇<span class="st ok">瓦干達</span></h5><p>瓦干達收留巴奇，與美隊派友好。</p></div>
+    <div class="card"><h5>星際異攻隊<span class="st ok">太空</span></h5><p>星爵、卡魔拉、德克斯、螳螂女、火箭、格魯特。</p></div>
+    <div class="card"><h5>鷹眼、蟻人<span class="st gone">軟禁在家</span></h5><p>為了家人跟政府認罪，暫時退出。</p></div>
+    <div class="card"><h5>羅德／戰爭機器<span class="st ok">政府那邊</span></h5><p>腿傷靠外骨骼行走，仍支持協議，但開始動搖。</p></div>
+  </div>
+
+  <h4 style="margin:22px 0 4px">關係線</h4>
+  <ul class="rels">
+    <li><span class="pair">東尼<span class="arrow">✕</span>史提夫</span>：絕交。東尼手上有史提夫的手機，<b>但不想打</b>。</li>
+    <li><span class="pair">東尼<span class="arrow">→</span>彼得</span>：師徒／父子般的關係，東尼很怕彼得受傷。</li>
+    <li><span class="pair">索爾<span class="arrow">↔</span>洛基</span>：終於和好，像兄弟了。</li>
+    <li><span class="pair">汪達<span class="arrow">↔</span>幻視</span>：戀人。誰要拿心靈寶石，就得先殺幻視。</li>
+    <li><span class="pair">卡魔拉<span class="arrow">↔</span>星爵</span>：戀人。卡魔拉似乎知道某個薩諾斯的秘密。</li>
+    <li><span class="pair">卡魔拉<span class="arrow">↔</span>薩諾斯</span>：她最恨他，但她是薩諾斯唯一真心疼愛的養女。</li>
+    <li><span class="pair">班納<span class="arrow">↔</span>娜塔莎</span>：《奧創紀元》裡的曖昧，在班納失蹤後中斷了。</li>
+  </ul>
+
+  <h3><span class="n">3</span>宇宙關係：無限寶石追蹤</h3>
+  <div class="stones">
+    <div class="stone" style="--c:var(--space)"><b>空間（宇宙魔方）</b><div>洛基從阿斯嘉偷出，在難民船上</div></div>
+    <div class="stone" style="--c:var(--mind)"><b>心靈</b><div>幻視的額頭</div></div>
+    <div class="stone" style="--c:var(--reality)"><b>現實（以太粒子）</b><div>收藏家的博物館·諾維爾</div></div>
+    <div class="stone" style="--c:var(--power)"><b>力量（球體）</b><div>諾瓦軍團·山達爾星</div></div>
+    <div class="stone" style="--c:var(--time)"><b>時間</b><div>奇異博士的阿戈摩托之眼</div></div>
+    <div class="stone" style="--c:var(--soul)"><b>靈魂</b><div>下落不明——連觀眾都不知道</div></div>
+  </div>
+  <div class="concept"><b>地球防線最弱的時候：</b>復仇者分裂、彼此不聯絡；兩顆寶石（心靈、時間）在地球；兩顆在索爾一行人附近。薩諾斯則終於親自出馬。</div>
+  <div class="concept"><b>新地點：</b>瓦干達（地球最強科技國，振金產地）、奇異博士的聖所、阿斯嘉難民船。</div>
+
+  <div class="next"><button data-go="2">← 上一章</button><button data-go="4">下一章：看《終局之戰》前 →</button></div>
+</section>
+
+<!-- ================= 第4章 ================= -->
+<section class="chapter" id="ch4" data-ch="4">
+  <div class="ch-head">
+    <div class="kicker">第 4 章 · 開演前補課</div>
+    <h2>看《復仇者聯盟：終局之戰》（2019）之前</h2>
+    <div class="meta"><span class="pill">補 2 部電影</span><span class="pill">時間：2018–2019 上映</span><span class="pill">會雷到《無限之戰》</span></div>
+  </div>
+
+  <div class="tldr"><b>一句話：</b>薩諾斯贏了。他集滿六顆寶石、一彈指讓全宇宙一半生命化成灰。你只需要再補兩件事：<b>蟻人被困在量子領域</b>，以及<b>驚奇隊長是誰</b>。</div>
+
+  <h3><span class="n">1</span>《無限之戰》結果整理（你看過了，但這張表很好用）</h3>
+  <div class="grid">
+    <div class="card"><h5>化成灰（彈指消失）<span class="st gone">消失</span></h5><p>蜘蛛人、奇異博士、星爵、德克斯、螳螂女、格魯特、黑豹、巴奇、獵鷹、汪達、尼克·福瑞、瑪莉亞·希爾……</p></div>
+    <div class="card"><h5>在彈指之前就已死亡<span class="st dead">死亡</span></h5><p><b>洛基</b>（被薩諾斯掐死）、海姆達爾、<b>卡魔拉</b>（為了靈魂寶石被薩諾斯推下佛米爾星）、<b>幻視</b>（心靈寶石被挖走）。</p></div>
+    <div class="card"><h5>倖存者·地球<span class="st ok">活著</span></h5><p>美國隊長、黑寡婦、索爾、班納、羅德、火箭浣熊、奧蔻耶、姆巴庫。</p></div>
+    <div class="card"><h5>倖存者·泰坦星<span class="st ok">困在太空</span></h5><p><b>東尼和涅布拉</b>被困在遙遠的泰坦星，沒有回家的辦法。</p></div>
+    <div class="card"><h5>不在戰場上的人<span class="st gone">？</span></h5><p>鷹眼（軟禁中）、蟻人（下面說明）。</p></div>
+    <div class="card"><h5>薩諾斯<span class="st new">退休</span></h5><p>帶著受損的手套，到偏遠星球過農夫生活，看日出。</p></div>
+  </div>
+
+  <h3><span class="n">2</span>劇情變化：你錯過的電影</h3>
+
+  <div class="film"><div class="film-top"><h4>蟻人與黃蜂女 Ant-Man and the Wasp</h4><span class="year">2018</span><span class="tag must">必知</span></div>
+    <p>發生在《無限之戰》之前：蟻人史考特因《英雄內戰》被軟禁兩年，即將解除。他和荷普、漢克成功把失蹤 30 年的<b>珍妮從量子領域救回來</b>。</p>
+    <ul><li><span class="key">片尾關鍵：</span>史考特進入量子領域做採集任務時，在外面操作的漢克、荷普、珍妮<b>剛好被彈指化成灰</b>。史考特被困在量子領域，沒人能接他出來。</li>
+    <li>珍妮提過：<b>量子領域裡的時間流速和外面不一樣</b>。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>驚奇隊長 Captain Marvel</h4><span class="year">2019</span><span class="tag must">必知</span></div>
+    <p>故事回到 1995 年。空軍飛行員<b>卡蘿·丹佛斯</b>在一次意外中吸收了<b>宇宙魔方</b>的能量，獲得能在太空飛行、發出光束的超強力量，被外星帝國克里人帶走洗腦當戰士。</p>
+    <p>她在地球找回記憶，發現被宣傳成壞人的變形種族<b>斯克魯人</b>其實是被迫害的難民，於是倒戈幫助他們。她和年輕的<b>尼克·福瑞</b>成為好友。</p>
+    <ul>
+      <li>福瑞的眼睛是被一隻外星貓（其實是怪物「弗萊肯」）抓瞎的。</li>
+      <li>福瑞以卡蘿的空軍呼號「Avenger」為靈感，命名了<b>「復仇者計畫」</b>。</li>
+      <li>卡蘿離開地球前，給福瑞一台改裝呼叫器：遇到大危機就呼叫她。</li>
+      <li>《無限之戰》片尾，福瑞化灰前按下的就是這台呼叫器。</li>
+    </ul>
+  </div>
+
+  <h3><span class="n">3</span>角色人物關係</h3>
+  <ul class="rels">
+    <li><span class="pair">東尼<span class="arrow">↔</span>史提夫</span>：仍未和好。東尼在泰坦星眼睜睜看著彼得在懷裡化灰，<b>他會怪誰？</b></li>
+    <li><span class="pair">東尼<span class="arrow">↔</span>涅布拉</span>：兩個原本陌生的人，被困在同一艘飛船上漂流。</li>
+    <li><span class="pair">索爾<span class="arrow">→</span>自己</span>：他曾有機會直接砍薩諾斯的頭卻砍胸口，讓薩諾斯彈了指——<b>他非常自責</b>。他失去了父母、姊姊、弟弟、阿斯嘉、好友海姆達爾。</li>
+    <li><span class="pair">班納<span class="arrow">↔</span>浩克</span>：《無限之戰》全程浩克拒絕出來，兩人關係有問題。</li>
+    <li><span class="pair">娜塔莎<span class="arrow">↔</span>克林特</span>：鷹眼不在戰場上，彈指時他的處境未知。</li>
+    <li><span class="pair">卡蘿<span class="arrow">↔</span>福瑞</span>：老朋友。她收到呼叫，正在趕來地球。</li>
+    <li><span class="pair">火箭<span class="arrow">↔</span>索爾</span>：在《無限之戰》中結成的新友誼；火箭失去了全部隊友。</li>
+  </ul>
+
+  <h3><span class="n">4</span>宇宙關係</h3>
+  <div class="stones">
+    <div class="stone" style="--c:var(--space)"><b>空間</b><div>在薩諾斯手套上</div></div>
+    <div class="stone" style="--c:var(--mind)"><b>心靈</b><div>在薩諾斯手套上</div></div>
+    <div class="stone" style="--c:var(--reality)"><b>現實</b><div>在薩諾斯手套上</div></div>
+    <div class="stone" style="--c:var(--power)"><b>力量</b><div>在薩諾斯手套上</div></div>
+    <div class="stone" style="--c:var(--time)"><b>時間</b><div>在薩諾斯手套上（奇異博士為救東尼主動交出）</div></div>
+    <div class="stone" style="--c:var(--soul)"><b>靈魂</b><div>在薩諾斯手套上（代價是卡魔拉）</div></div>
+  </div>
+  <div class="concept"><b>量子領域：</b>次原子尺度的異空間，時間規則和現實世界不同。蟻人正困在裡面。<span class="key">這是本片最重要的設定伏筆。</span></div>
+  <div class="concept"><b>奇異博士的話：</b>他在《無限之戰》看了 14,000,605 種未來，只有一種會贏；然後他放棄了時間寶石，並對東尼說「現在是終局之戰了」。</div>
+  <div class="concept"><b>驚奇隊長的力量來源：</b>宇宙魔方（空間寶石）的能量，所以她是目前已知最強的英雄之一。</div>
+
+  <div class="next"><button data-go="3">← 上一章</button><button data-go="5">下一章：看《毀滅之日》前 →</button></div>
+</section>
+
+<!-- ================= 第5章 ================= -->
+<section class="chapter" id="ch5" data-ch="5">
+  <div class="ch-head">
+    <div class="kicker">第 5 章 · 開演前補課</div>
+    <h2>看《復仇者聯盟：毀滅之日》（Avengers: Doomsday）之前</h2>
+    <div class="meta"><span class="pill">預計 2026/12/18 上映</span><span class="pill">中間隔了 7 年、超過 30 部作品</span><span class="pill">會雷到《終局之戰》</span></div>
+  </div>
+
+  <div class="warn">⚠️ 這一章補課量最大，因為中間隔了 7 年，而且很多劇情是在 Disney+ 影集裡發生的。我把作品依「跟《毀滅之日》有多相關」分成<b>必知</b>與<b>加分</b>。中文片名暫譯可能和台灣上映正式片名不同。</div>
+
+  <div class="recap"><h4>你在《終局之戰》看到的結尾</h4><ul>
+    <li>復仇者用量子領域「時間劫盜」，從過去拿回寶石，班納彈指把消失 5 年的人帶回來（稱為「<b>消失五年／The Blip</b>」）。</li>
+    <li><b>東尼</b>用寶石彈指消滅薩諾斯大軍後<b>死亡</b>；<b>黑寡婦</b>為換靈魂寶石在佛米爾星<b>犧牲</b>。</li>
+    <li><b>史提夫</b>回到過去和佩姬共度一生，老年的他把盾牌交給<b>山姆</b>。</li>
+    <li><b>索爾</b>把新阿斯嘉的王位交給瓦基麗，跟星際異攻隊上太空。</li>
+    <li>在時間劫盜中，<b>2012 年的洛基拿著宇宙魔方逃走了</b>——這個「平行洛基」非常重要。</li>
+    <li>2014 年的卡魔拉來到現在，下落不明。</li></ul></div>
+
+  <div class="tldr"><b>一句話：</b>寶石的時代結束了，現在的主題是<b>「多重宇宙」</b>：除了我們這個宇宙，還有無數平行宇宙，而且宇宙之間開始互相撞擊毀滅（叫做「<b>入侵</b>」）。地球上已經沒有正式的復仇者聯盟——新美國隊長山姆想重組團隊，政府那邊則推出一支由反英雄組成的「新復仇者」；來自其他宇宙的驚奇4超人與 X 戰警也將捲入。而最大的反派是<b>毀滅博士</b>，由演過東尼·史塔克的<b>小勞勃·道尼</b>飾演（<b>注意：他演的是全新角色，不是東尼</b>）。</div>
+
+  <h3><span class="n">1</span>劇情變化：依主題分組</h3>
+
+  <h4 style="margin:18px 0 4px">A. 多重宇宙怎麼打開的（最重要）</h4>
+
+  <div class="film"><div class="film-top"><h4>洛基 Loki（影集 第 1、2 季）</h4><span class="year">2021、2023</span><span class="tag must">最重要</span></div>
+    <p>那個從 2012 年逃走的洛基，被<b>「時間變異管理局（TVA）」</b>抓走。TVA 專門修剪偏離「神聖時間軸」的分支，維持只有一條時間線。洛基發現 TVA 背後的主宰「坐鎮者」只是在操縱一切。他的女性變體<b>希薇</b>殺死了坐鎮者，<span class="key">時間線從此分裂成無數分支——多重宇宙爆發</span>。</p>
+    <p>第 2 季結尾，洛基為了不讓所有時間線崩潰，<b>獨自坐在時間盡頭的王座上，把無數時間線綁成一棵「世界之樹」</b>，永遠撐住多重宇宙。</p>
+    <ul><li>這個洛基和你在《無限之戰》看到死掉的洛基是<b>不同的版本</b>，但經歷了蛻變，已經是英雄。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>蜘蛛人：無家日 Spider-Man: No Way Home</h4><span class="year">2021</span><span class="tag must">必知</span></div>
+    <p>（前情：《離家日》結尾，彼得的身分被反派公開。）彼得請奇異博士施咒讓世人忘記他是蜘蛛人，咒語出錯，<b>其他宇宙的蜘蛛人反派和另外兩位蜘蛛人</b>都跑了過來。最後為修補裂縫，奇異博士讓<span class="key">全世界——包括復仇者與他的愛人——都徹底忘記彼得·帕克是誰</span>。彼得從此孤身一人。</p>
+    <ul><li>後續：《蜘蛛人：嶄新之日》（2026 年 7 月上映）。本指南撰寫時的資料不包含該片劇情，建議自行補看。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>奇異博士 2：失控多重宇宙 Doctor Strange in the Multiverse of Madness</h4><span class="year">2022</span><span class="tag must">必知</span></div>
+    <p>（前情：影集《汪達幻視》——汪達因喪失幻視悲痛欲絕，用魔法把整座小鎮變成情境喜劇裡的幻想人生，並覺醒成最強的魔法師<b>緋紅女巫</b>。）</p>
+    <p>汪達被邪惡魔法書<b>「暗黑之書」</b>腐化，為了到另一個宇宙找回「自己的孩子」而大開殺戒。奇異博士帶著能穿越宇宙的少女<b>美國·查維斯</b>逃亡，來到另一個宇宙（838 號地球），遇見當地的英雄組織<b>「光明會」</b>——其中有 <b>X 教授</b>（但被汪達殺死）。</p>
+    <ul><li>結局：汪達醒悟，摧毀所有宇宙中的暗黑之書，自己也被埋在崩塌的山中，生死成謎。</li>
+    <li><span class="key">片尾：</span>來自異次元的女魔法師克蕾雅告訴奇異博士：<b>他引發了一場「入侵」，必須去修補</b>。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>死侍與金鋼狼 Deadpool &amp; Wolverine</h4><span class="year">2024</span><span class="tag must">必知</span></div>
+    <p>來自另一個宇宙的<b>死侍</b>發現他的世界因為「錨點」金鋼狼死去而將被 TVA 抹除，於是跨宇宙找了一個「最廢的」金鋼狼來救世界。旅程中他們到過「<b>虛空</b>」——被 TVA 修剪掉的東西的垃圾場，遇到大量以前非漫威電影宇宙作品（例如舊版 X 戰警系列）的角色。</p>
+    <ul><li><span class="key">意義：</span>以前其他電影公司的 X 戰警宇宙正式和漫威電影宇宙接上了，所以《毀滅之日》才能出現舊版 X 戰警演員。</li></ul>
+  </div>
+
+  <h4 style="margin:18px 0 4px">B. 新的「復仇者」團隊之爭</h4>
+
+  <div class="film"><div class="film-top"><h4>獵鷹與酷寒戰士 The Falcon and the Winter Soldier（影集）</h4><span class="year">2021</span><span class="tag must">必知</span></div>
+    <p>山姆一開始覺得自己不配接下盾牌，把盾交給政府；政府卻另選了軍人約翰·沃克當「美國隊長」，沃克後來失控殺人被撤職，變成「美國特工」。山姆最終接受使命，<span class="key">正式成為新的美國隊長</span>。巴奇則努力為過去贖罪，找回自我。</p>
+    <ul><li>引出神秘政府官員<b>瓦倫蒂娜</b>（後來升任 CIA 局長），她在暗中招募「不太乾淨」的超能力者。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>黑寡婦 Black Widow</h4><span class="year">2021</span><span class="tag nice">加分</span></div>
+    <p>補述娜塔莎在《英雄內戰》後的故事，帶出她的「假家人」：妹妹<b>葉蓮娜</b>、「爸爸」<b>紅衛士</b>阿列克謝。片尾瓦倫蒂娜告訴葉蓮娜：殺死娜塔莎的是鷹眼（其實是誤導）。</p>
+    <ul><li>後續在影集《鷹眼》中，葉蓮娜知道了娜塔莎是自我犧牲，和鷹眼和解。鷹眼收了徒弟凱特·畢夏。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>美國隊長 4：無畏新世界 Captain America: Brave New World</h4><span class="year">2025</span><span class="tag must">必知</span></div>
+    <p>山姆以美國隊長身分活動，新的獵鷹由他的搭檔<b>華金·托瑞斯</b>接任。美國總統是<b>撒迪厄斯·羅斯</b>（就是第 1 章追捕浩克的那位將軍）。羅斯被暗中下藥，<b>失控變成紅色浩克</b>，被山姆擋下後主動入獄。</p>
+    <ul>
+      <li>印度洋上出現一座由《永恆族》中巨大天神族屍體形成的「天神島」，上面有超強金屬<b>艾德曼合金</b>，各國搶奪。</li>
+      <li><span class="key">結局：</span>山姆決定<b>重組復仇者聯盟</b>。</li>
+      <li>片尾：反派「首腦」警告山姆：<b>「其他世界」正在逼近，而地球毫無準備</b>。</li>
+    </ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>雷霆特攻隊* Thunderbolts*</h4><span class="year">2025</span><span class="tag must">必知</span></div>
+    <p>瓦倫蒂娜想湮滅罪證，把幾個替她做髒事的人關在一起互相殘殺：<b>葉蓮娜</b>、約翰·沃克、能穿牆的「幽靈」、能模仿招式的「模仿大師」（死亡）。他們反而聯手，加上紅衛士與<b>巴奇</b>（現在是國會議員）。</p>
+    <p>瓦倫蒂娜的實驗品「<b>鮑伯</b>」是擁有神級力量的<b>哨兵</b>，但他的黑暗面「<b>虛無</b>」把紐約人吞進陰影。葉蓮娜一行人以陪伴與同理心救回鮑伯。</p>
+    <ul>
+      <li><span class="key">結局：</span>瓦倫蒂娜對媒體宣布這群人是「<b>新復仇者</b>」，讓他們不得不替她背書。</li>
+      <li>片尾（14 個月後）：山姆不滿「復仇者」名稱被拿走而正在爭取；這時<b>一艘來自其他宇宙的太空船</b>出現在地球軌道上——那是驚奇4超人的。</li>
+    </ul>
+  </div>
+
+  <h4 style="margin:18px 0 4px">C. 毀滅博士與異世界訪客</h4>
+
+  <div class="film"><div class="film-top"><h4>驚奇4超人：第一步 The Fantastic Four: First Steps</h4><span class="year">2025</span><span class="tag must">最重要</span></div>
+    <p>發生在<b>另一個宇宙（828 號地球）</b>，一個 1960 年代復古未來風的世界。四位太空人因宇宙射線獲得超能力：橡膠人<b>李德·李察茲</b>、隱形女<b>蘇珊·史東</b>、霹靂火<b>強尼·史東</b>、石頭人<b>班·格林</b>。</p>
+    <p>吞噬星球的巨人<b>行星吞噬者</b>和他的先驅<b>銀色衝浪手</b>來到地球，吞噬者想要李德與蘇珊剛出生的兒子<b>富蘭克林</b>——因為這個嬰兒擁有改寫宇宙的潛在力量。家人與全世界合力擊退吞噬者。</p>
+    <ul><li><span class="key">片尾：</span>一個戴面具、披綠斗篷的人坐在小富蘭克林身邊——<b>毀滅博士</b>已經盯上了他。</li></ul>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>驚奇隊長 2 The Marvels</h4><span class="year">2023</span><span class="tag nice">加分</span></div>
+    <p>卡蘿與兩位新英雄<b>莫妮卡·蘭博</b>、<b>小女英雄卡瑪拉·克汗</b>聯手。莫妮卡最後<b>困在另一個宇宙</b>，醒來看見 X 戰警的<b>野獸</b>。卡瑪拉開始招募年輕英雄組隊。</p>
+    <ul><li>另外，影集《驚奇少女》透露卡瑪拉是<b>變種人</b>——這是我們宇宙出現變種人的伏筆。</li></ul>
+  </div>
+
+  <h4 style="margin:18px 0 4px">D. 其他重要英雄現況（快速版）</h4>
+
+  <div class="film"><div class="film-top"><h4>雷神索爾 4：愛與雷霆 Thor: Love and Thunder</h4><span class="year">2022</span><span class="tag nice">加分</span></div>
+    <p>索爾離開星際異攻隊。前女友珍·佛斯特罹癌，卻被修復的雷神之鎚選中成為「<b>女雷神</b>」，最後犧牲。索爾收養了反派弒神者格爾的女兒<b>「愛」</b>，現在是單親爸爸。</p>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>黑豹 2：瓦干達萬歲 Black Panther: Wakanda Forever</h4><span class="year">2022</span><span class="tag must">必知</span></div>
+    <p><b>特查拉因病去世</b>（向已故演員查德維克·鮑斯曼致敬）。舒莉成為新的<b>黑豹</b>。海底王國塔洛坎的國王<b>納摩</b>和瓦干達爆發衝突後達成和平。姆巴庫在議會中扮演重要角色。</p>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>尚氣與十環傳奇 Shang-Chi</h4><span class="year">2021</span><span class="tag nice">加分</span></div>
+    <p>新英雄<b>尚氣</b>繼承父親的神秘武器「十環」，和王（奇異博士的夥伴）成為朋友。片尾：十環正在向宇宙某處發出訊號，來源不明。</p>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>永恆族 Eternals</h4><span class="year">2021</span><span class="tag nice">加分</span></div>
+    <p>揭露宇宙的終極創造者「<b>天神族</b>」把星球當成孕育新天神的蛋。地球差點孵出天神「提亞穆特」，被半途凍結，巨大的身體就這樣插在印度洋上（成為《美國隊長 4》的天神島）。</p>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>蟻人與黃蜂女：量子狂熱 Quantumania</h4><span class="year">2023</span><span class="tag nice">加分</span></div>
+    <p>蟻人一家在量子領域擊敗征服者康。原本康是復聯 5 的反派（片名一度叫《康朝》），但官方後來更換方向，改由毀滅博士擔任大反派，所以這條線現在可視為「支線」。</p>
+  </div>
+
+  <div class="film"><div class="film-top"><h4>星際異攻隊 3 Guardians of the Galaxy Vol. 3</h4><span class="year">2023</span><span class="tag nice">加分</span></div>
+    <p>火箭的身世揭曉。星際異攻隊解散：星爵回地球找爺爺，<b>火箭接任隊長</b>。2014 年版的卡魔拉留在掠奪者團。</p>
+  </div>
+
+  <h3><span class="n">2</span>角色人物關係：現在誰在哪？</h3>
+  <div class="grid">
+    <div class="card"><h5>東尼·史塔克<span class="st dead">已死亡</span></h5><p>《終局之戰》犧牲。留下女兒摩根。</p></div>
+    <div class="card"><h5>毀滅博士（維克多·馮·杜姆）<span class="st new">大反派</span></h5><p>科學與魔法兼修的天才獨裁者，漫畫中是驚奇4超人李德的宿敵。由小勞勃·道尼飾演，<b>和東尼無關</b>（至少目前官方沒有說有關）。</p></div>
+    <div class="card"><h5>山姆·威爾森／美國隊長<span class="st ok">想重組復聯</span></h5><p>正式繼承盾牌。和政府、瓦倫蒂娜爭奪「復仇者」這個名號。</p></div>
+    <div class="card"><h5>史提夫·羅傑斯<span class="st gone">已退場（年老）</span></h5><p>在過去度過一生。克里斯·伊凡有被報導回歸，但身分尚未公開。</p></div>
+    <div class="card"><h5>索爾<span class="st ok">單親爸爸</span></h5><p>帶著女兒「愛」在宇宙中行俠。</p></div>
+    <div class="card"><h5>洛基（變體）<span class="st ok">時間盡頭</span></h5><p>獨自撐著整個多重宇宙的「世界之樹」。多重宇宙出事，他一定被牽動。</p></div>
+    <div class="card"><h5>巴奇<span class="st ok">國會議員＋新復仇者</span></h5><p>從殺手到議員，現在加入葉蓮娜的團隊。</p></div>
+    <div class="card"><h5>葉蓮娜與「新復仇者」<span class="st new">新面孔</span></h5><p>葉蓮娜（黑寡婦的妹妹）、紅衛士、約翰·沃克、幽靈、鮑伯（哨兵）、巴奇。被瓦倫蒂娜包裝成官方英雄。</p></div>
+    <div class="card"><h5>驚奇4超人<span class="st new">來自 828 號地球</span></h5><p>李德、蘇珊、強尼、班，以及嬰兒富蘭克林。他們的船已出現在我們的宇宙。</p></div>
+    <div class="card"><h5>X 戰警<span class="st new">來自其他宇宙</span></h5><p>X 教授、萬磁王、獨眼龍、野獸、魔形女、夜行者、金牌手等，演員都是舊版系列的原班人馬。</p></div>
+    <div class="card"><h5>舒莉／黑豹<span class="st ok">瓦干達</span></h5><p>新黑豹。瓦干達與納摩的海底王國維持脆弱和平。</p></div>
+    <div class="card"><h5>奇異博士<span class="st gone">去修補入侵</span></h5><p>片尾跟著克蕾雅去處理「入侵」。王成為新至尊法師。</p></div>
+    <div class="card"><h5>彼得·帕克／蜘蛛人<span class="st gone">被世界遺忘</span></h5><p>沒有人記得他是誰（《嶄新之日》後的現況請自行補看）。</p></div>
+    <div class="card"><h5>汪達<span class="st dead">生死不明</span></h5><p>最強魔法師，在《奇異博士 2》中看似死亡。</p></div>
+    <div class="card"><h5>布魯斯·班納<span class="st ok">「聰明浩克」</span></h5><p>班納和浩克合為一體，以人類思維使用浩克身體。（《女浩克》影集中出現他的兒子斯卡。）</p></div>
+    <div class="card"><h5>黑寡婦·幻視<span class="st dead">已死亡</span></h5><p>娜塔莎死於佛米爾星。幻視的身體被重建成「白色幻視」並恢復記憶後飛走，下落未明。</p></div>
+  </div>
+
+  <h4 style="margin:22px 0 4px">關係線</h4>
+  <ul class="rels">
+    <li><span class="pair">山姆<span class="arrow">✕</span>瓦倫蒂娜</span>：兩邊都想代表「復仇者」——一個要英雄自主，一個要政府掌控（像第 3 章《英雄內戰》的翻版）。</li>
+    <li><span class="pair">山姆<span class="arrow">↔</span>巴奇</span>：史提夫留下的兩個「兄弟」，一起出生入死過，現在分屬兩個陣營。</li>
+    <li><span class="pair">葉蓮娜<span class="arrow">→</span>娜塔莎</span>：葉蓮娜活在姊姊的影子下，想用自己的方式當英雄。</li>
+    <li><span class="pair">毀滅博士<span class="arrow">→</span>富蘭克林</span>：毀滅博士對這個能改寫現實的嬰兒有興趣。</li>
+    <li><span class="pair">毀滅博士<span class="arrow">✕</span>李德·李察茲</span>：漫畫中最經典的宿敵關係（天才 vs 天才）。</li>
+    <li><span class="pair">索爾<span class="arrow">↔</span>洛基</span>：此洛基非彼洛基，但他們都把對方當兄弟。若重逢，會很有情緒。</li>
+    <li><span class="pair">小勞勃·道尼<span class="arrow">↔</span>觀眾</span>：最大的懸念——為什麼毀滅博士長得跟東尼一模一樣？目前官方沒有解答。</li>
+  </ul>
+
+  <h3><span class="n">3</span>宇宙關係：從「寶石」到「多重宇宙」</h3>
+  <div class="stones">
+    <div class="stone" style="--c:var(--muted)"><b>六顆無限寶石</b><div>已經退場：主時間線的寶石被薩諾斯銷毀，借來的寶石被史提夫送回過去。TVA 裡寶石多到被拿來當紙鎮——它們在多重宇宙層級不再重要。</div></div>
+  </div>
+  <div class="concept"><b>多重宇宙：</b>有無數個平行宇宙，每個都有不同版本的人物。我們看的主宇宙叫 <b>616 號地球</b>。目前登場過的：838 號（光明會）、828 號（驚奇4超人）、10005 號（死侍與舊版 X 戰警）等等。</div>
+  <div class="concept"><b>神聖時間軸與 TVA：</b>以前 TVA 只允許一條時間線；坐鎮者被殺後，分支失控增長。現在由洛基在時間盡頭撐著所有時間線。</div>
+  <div class="concept"><b>入侵（Incursion）：</b>兩個宇宙相撞，其中一個或兩個都會毀滅。在漫畫中，入侵正是導向《秘密戰爭》的關鍵，而毀滅博士正是那個故事的核心人物。</div>
+  <div class="concept"><b>虛空：</b>被 TVA 剪掉的時間線和人物的垃圾場，裡面住著許多「被遺忘的英雄」。</div>
+  <div class="concept"><b>天神族與行星吞噬者：</b>宇宙最上層的巨大存在。天神島（艾德曼合金來源）和行星吞噬者都證明：地球之外還有遠比薩諾斯更古老的力量。</div>
+  <div class="concept"><b>變種人：</b>616 號地球已經出現變種人（卡瑪拉·克汗），加上其他宇宙的 X 戰警到來，變種人將成為之後的重要主題。</div>
+  <div class="concept"><b>接下來：</b>《毀滅之日》之後，預計 2027 年 12 月上映《復仇者聯盟：秘密戰爭》，作為這一輪「多重宇宙傳奇」的完結篇。</div>
+
+  <div class="warn">📌 如果時間有限，最少補這 6 部：《洛基》第 1 季、《蜘蛛人：無家日》、《奇異博士 2》、《美國隊長 4》、《雷霆特攻隊*》、《驚奇4超人：第一步》。</div>
+
+  <div class="next"><button data-go="4">← 上一章</button><span></span></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    本站為影迷整理的非官方劇情導讀，與 Marvel Studios／Disney 無關。所有角色與作品名稱屬其權利人所有。第 5 章為《毀滅之日》上映前依已公開資訊整理，內容可能隨官方公布而變動。
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var chs=[].slice.call(document.querySelectorAll('section.chapter'));
+  function show(n, scroll){
+    n=String(n);
+    tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.ch===n?'true':'false')});
+    chs.forEach(function(c){c.classList.toggle('active', c.dataset.ch===n)});
+    var t=document.querySelector('.tab[data-ch="'+n+'"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'center'});
+    try{history.replaceState(null,'','#ch'+n)}catch(e){}
+    if(scroll) window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.ch,true)})});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go,true)})});
+  var m=(location.hash||'').match(/ch([1-5])/); show(m?m[1]:'1',false);
+
+  var root=document.documentElement;
+  try{var saved=localStorage.getItem('theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
